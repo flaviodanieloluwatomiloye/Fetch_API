@@ -1,0 +1,188 @@
+/* ============================================
+
+COM CERTEZA FUI EU QUE FIZ ESSE CSS
+CONFIA NA CALL
+
+
+   fetch_dinamico — FakeStore API
+   Paleta: fundo claro, acento âmbar (loja),
+   tabelas como "recibos" de dados da API.
+   ============================================ */
+
+:root {
+    --bg: #f7f4ee;
+    --surface: #ffffff;
+    --ink: #23201b;
+    --ink-soft: #6b6459;
+    --line: #ddd6c7;
+    --accent: #c65d2e;
+    --accent-soft: #f2e2d4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 2.5rem 1.5rem 4rem;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* ---------- cabeçalho ---------- */
+
+h1 {
+    max-width: 900px;
+    margin: 0 auto 0.4rem;
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+body > p {
+    max-width: 900px;
+    margin: 0 auto 1.5rem;
+    color: var(--ink-soft);
+}
+
+hr {
+    max-width: 900px;
+    margin: 0 auto 1.75rem;
+    border: none;
+    border-top: 1px solid var(--line);
+}
+
+/* ---------- navegação ---------- */
+
+nav {
+    max-width: 900px;
+    margin: 0 auto 1.75rem;
+    padding: 0.65rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+nav a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.15rem 0.3rem;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+/* lista de recursos na index */
+
+body > ul {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+}
+
+body > ul li {
+    padding: 0.9rem 1.1rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin-bottom: 0.6rem;
+}
+
+body > ul li a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+body > ul li a:hover,
+body > ul li a:focus-visible {
+    text-decoration: underline;
+}
+
+/* ---------- tabela ---------- */
+
+table {
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+thead th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    border-bottom: 1px solid var(--line);
+}
+
+tbody td {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+    color: var(--ink);
+    font-size: 0.95rem;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #fbf8f2;
+}
+
+/* linha "carregando" enquanto o fetch não retorna nada */
+tbody:empty::after {
+    content: "carregando dados da API…";
+}
+
+/* célula de imagem do produto */
+
+td img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    background: #fff;
+    padding: 4px;
+    border: 1px solid var(--line);
+}
+
+/* ---------- responsivo ---------- */
+
+@media (max-width: 640px) {
+    body {
+        padding: 1.5rem 0.9rem 3rem;
+    }
+
+    /* em telas pequenas a tabela rola na horizontal
+       em vez de quebrar o layout */
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        border-radius: 8px;
+    }
+
+    thead th,
+    tbody td {
+        padding: 0.6rem 0.8rem;
+    }
+}
